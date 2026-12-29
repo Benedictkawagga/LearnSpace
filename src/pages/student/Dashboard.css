@@ -1,0 +1,283 @@
+
+/* Main dashboard container */
+
+.dashboard-container {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 20px 12px 40px;
+}
+
+/* Dashboard heading */
+
+.dashboard-heading {
+  margin-bottom: 28px;
+}
+
+.dashboard-heading h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #20364f;
+  margin: 0 0 8px;
+}
+
+.dashboard-heading p {
+  font-size: 16px;
+  color: #748091;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Resource cards layout */
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* Individual cards */
+
+.dashboard-card {
+  background: #ffffff;
+  border: 1px solid #e1e5e9;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+}
+
+/* Coloured card headers */
+
+.dashboard-card-header {
+  min-height: 155px;
+  padding: 30px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+}
+
+.dashboard-card-header h2 {
+  font-size: 27px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: #ffffff;
+}
+
+.dashboard-card-header span {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Header colours */
+
+.past-papers {
+  background: linear-gradient(120deg, #087b6a, #075d55);
+}
+
+.lecture-notes {
+  background: linear-gradient(120deg, #126bb4, #084b85);
+}
+
+.innovations {
+  background: linear-gradient(120deg, #762987, #50185f);
+}
+
+/* Header symbols */
+
+.dashboard-card-symbol {
+  width: 65px;
+  height: 65px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 19px;
+  font-weight: 700;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+/* Card body */
+
+.dashboard-card-body {
+  padding: 22px;
+}
+
+.dashboard-description {
+  color: #657184;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0 0 22px;
+  min-height: 75px;
+}
+
+/* Programme lists */
+
+.dashboard-programmes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dashboard-programme-link {
+  min-height: 85px;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #f5f8f9;
+  border: 1px solid #e1e6e9;
+  border-radius: 11px;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.dashboard-programme-link:hover {
+  background: #edf4f7;
+  border-color: #9bbdce;
+}
+
+/* Programme icon */
+
+.programme-icon {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #147c87;
+}
+
+/* Programme information */
+
+.programme-information {
+  flex: 1;
+  min-width: 0;
+}
+
+.programme-information h3 {
+  font-size: 17px;
+  font-weight: 650;
+  color: #24374d;
+  margin: 0 0 5px;
+}
+
+.programme-information p {
+  font-size: 13px;
+  color: #758092;
+  margin: 0;
+}
+
+/* Resource arrow */
+
+.resource-arrow {
+  font-size: 27px;
+  color: #147c87;
+  padding-left: 5px;
+}
+
+/* Innovations resource link */
+
+.dashboard-resource-link {
+  min-height: 85px;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #f5f8f9;
+  border: 1px solid #e1e6e9;
+  border-radius: 11px;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.dashboard-resource-link:hover {
+  background: #edf4f7;
+  border-color: #9bbdce;
+}
+
+.resource-icon {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  font-weight: 700;
+  color: #244b70;
+}
+
+.resource-information {
+  flex: 1;
+  min-width: 0;
+}
+
+.resource-information h3 {
+  font-size: 17px;
+  color: #24374d;
+  margin: 0 0 5px;
+}
+
+.resource-information p {
+  font-size: 13px;
+  color: #758092;
+  margin: 0;
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+  .dashboard-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .dashboard-container {
+    padding: 15px 5px 30px;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .dashboard-heading h1 {
+    font-size: 23px;
+  }
+
+  .dashboard-card-header {
+    min-height: 130px;
+    padding: 24px 20px;
+  }
+
+  .dashboard-card-header h2 {
+    font-size: 24px;
+  }
+
+  .dashboard-card-body {
+    padding: 18px;
+  }
+
+  .dashboard-description {
+    min-height: auto;
+  }
+}

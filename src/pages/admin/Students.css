@@ -1,0 +1,176 @@
+
+.students-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  color: #26344d;
+}
+
+.students-heading {
+  margin-bottom: 25px;
+}
+
+.students-heading h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.students-heading p {
+  color: #8290a5;
+  margin: 0;
+}
+
+.students-summary {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #e8edf3;
+}
+
+.students-summary h2 {
+  font-size: 19px;
+  margin: 0 0 10px;
+}
+
+/* Search Bar */
+.students-search {
+  width: 100%;
+  max-width: 450px;
+  margin: 18px 0;
+}
+
+.students-search input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  color: #26344d;
+  background: #ffffff;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.students-search input:focus {
+  border-color: #3880ff;
+  box-shadow: 0 0 0 3px rgba(56, 128, 255, 0.1);
+}
+
+.students-search input::placeholder {
+  color: #9aa6b5;
+}
+
+.students-summary > p {
+  color: #8290a5;
+  font-size: 14px;
+}
+
+.students-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0;
+}
+
+/* Students Table */
+.students-table {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.students-table table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 650px;
+}
+
+.students-table th,
+.students-table td {
+  padding: 15px;
+  border-bottom: 1px solid #e8edf3;
+  font-size: 14px;
+}
+
+.students-table th {
+  background: #f7f9fc;
+  color: #52627a;
+  font-weight: 600;
+}
+
+.students-table td {
+  color: #26344d;
+}
+
+.students-table tbody tr:hover {
+  background: #f9fbfe;
+}
+
+/* Student Details Modal */
+.student-details-modal {
+  --width: 500px;
+  --height: auto;
+  --max-height: 85%;
+  --border-radius: 14px;
+}
+
+.student-details-content {
+  padding: 10px 5px;
+}
+
+.student-details-content h2 {
+  font-size: 21px;
+  font-weight: 700;
+  color: #26344d;
+  margin: 5px 0 22px;
+}
+
+.student-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e8edf3;
+}
+
+.student-detail-item span {
+  font-size: 12px;
+  color: #8290a5;
+}
+
+.student-detail-item strong {
+  font-size: 14px;
+  color: #26344d;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.student-details-content ion-button {
+  margin-top: 24px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .students-page {
+    padding: 12px;
+  }
+
+  .students-summary {
+    padding: 15px;
+  }
+
+  .students-heading h1 {
+    font-size: 23px;
+  }
+
+  .students-search {
+    max-width: 100%;
+  }
+
+  .student-details-modal {
+    --width: 92%;
+  }
+}
