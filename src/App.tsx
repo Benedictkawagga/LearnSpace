@@ -1,23 +1,21 @@
 
 import { IonApp, IonRouterOutlet, setupIonicReact } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
+import { Analytics } from '@vercel/analytics/react';
 import { Navigate, Route } from 'react-router-dom';
 
+import ProtectedAdminRoute from './components/ProtectedAdminRoute';
+import ProtectedStudentRoute from './components/ProtectedStudentRoute';
 import Home from './pages/Home';
-import StudentsRegistrer from './pages/auth/StudentsRegistrer';
-import StudentsLogin from './pages/auth/StudentsLogin';
-
-import StudentDashboard from './pages/student/Dashboard';
-import Materials from './pages/student/Materials';
-
 import AdminDashboard from './pages/admin/Dashboard';
-import UploadMaterial from './pages/admin/UploadMaterial';
 import ManageMaterials from './pages/admin/ManageMaterials';
 import Students from './pages/admin/Students';
-
-import ProtectedStudentRoute from './components/ProtectedStudentRoute';
-import ProtectedAdminRoute from './components/ProtectedAdminRoute';
+import UploadMaterial from './pages/admin/UploadMaterial';
 import AdminLogin from './pages/auth/AdminLogin';
+import StudentsLogin from './pages/auth/StudentsLogin';
+import StudentsRegistrer from './pages/auth/StudentsRegistrer';
+import StudentDashboard from './pages/student/Dashboard';
+import Materials from './pages/student/Materials';
 
 /* Ionic styles */
 import '@ionic/react/css/core.css';
@@ -107,6 +105,7 @@ const App: React.FC = () => (
         <Route path="/" element={<Navigate to="/home" replace />} />
       </IonRouterOutlet>
     </IonReactRouter>
+    <Analytics />
   </IonApp>
 );
 

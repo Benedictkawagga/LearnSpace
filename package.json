@@ -21,6 +21,7 @@
     "@ionic/react": "^9.0.0",
     "@ionic/react-router": "^9.0.0",
     "@supabase/supabase-js": "^2.121.0",
+    "@vercel/analytics": "^2.0.1",
     "ionicons": "^8.1.0",
     "lucide-react": "^1.96.0",
     "react": "19.0.0",
