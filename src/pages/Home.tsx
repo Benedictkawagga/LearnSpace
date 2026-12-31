@@ -161,7 +161,7 @@ const Home: React.FC = () => {
             </div>
 
             <div className="programme-grid">
-              <div className="programme-card">BSAT</div>
+              <div className="programme-card">BSTAT</div>
               <div className="programme-card">BSAS</div>
               <div className="programme-card">BPS</div>
               <div className="programme-card">QE</div>

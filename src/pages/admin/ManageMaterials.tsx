@@ -312,7 +312,7 @@ const handleViewMaterial = async (material: Material) => {
             onIonChange={(e) => setProgrammeFilter(e.detail.value)}
           >
             <IonSelectOption value="all">All Programmes</IonSelectOption>
-            <IonSelectOption value="BSAT">BSAT</IonSelectOption>
+            <IonSelectOption value="BSTAT">BSTAT</IonSelectOption>
             <IonSelectOption value="BSAS">BSAS</IonSelectOption>
             <IonSelectOption value="BPS">BPS</IonSelectOption>
             <IonSelectOption value="QE">QE</IonSelectOption>
@@ -547,7 +547,7 @@ const handleViewMaterial = async (material: Material) => {
                   })
                 }
               >
-                <IonSelectOption value="BSAT">BSAT</IonSelectOption>
+                <IonSelectOption value="BSTAT">BSTAT</IonSelectOption>
                 <IonSelectOption value="BSAS">BSAS</IonSelectOption>
                 <IonSelectOption value="BPS">BPS</IonSelectOption>
                 <IonSelectOption value="QE">QE</IonSelectOption>
