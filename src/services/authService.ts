@@ -4,6 +4,7 @@ import { supabase } from './supabase';
 export interface StudentRegistration {
   fullName: string;
   email: string;
+  phoneNumber: string;
   password: string;
 }
 
@@ -11,6 +12,7 @@ export interface StudentRegistration {
 export const registerStudent = async ({
   fullName,
   email,
+  phoneNumber,
   password,
 }: StudentRegistration) => {
   const { data, error } = await supabase.auth.signUp({
@@ -19,6 +21,7 @@ export const registerStudent = async ({
     options: {
       data: {
         full_name: fullName,
+        phone_number: phoneNumber,
       },
     },
   });
@@ -50,10 +53,10 @@ export const loginStudent = async (
     .eq('id', data.user.id)
     .single();
 
-    console.log('Profile lookup result:', {
-  profile,
-  profileError,
-});
+  console.log('Profile lookup result:', {
+    profile,
+    profileError,
+  });
 
   if (profileError || !profile || profile.role !== 'student') {
     await supabase.auth.signOut();
@@ -63,7 +66,7 @@ export const loginStudent = async (
     );
   }
 
-   // Record successful student login
+  // Record successful student login
   const { error: activityError } = await supabase
     .from('student_activity')
     .insert({

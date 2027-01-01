@@ -218,7 +218,7 @@ const UploadMaterial: React.FC = () => {
                   onIonChange={(e) => setProgramme(e.detail.value)}
                   interface="popover"
                 >
-                  <IonSelectOption value="BSAT">BSAT</IonSelectOption>
+                  <IonSelectOption value="BSTAT">BSTAT</IonSelectOption>
                   <IonSelectOption value="BSAS">BSAS</IonSelectOption>
                   <IonSelectOption value="BPS">BPS</IonSelectOption>
                   <IonSelectOption value="QE">QE</IonSelectOption>

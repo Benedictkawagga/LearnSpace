@@ -24,6 +24,7 @@ interface Student {
   id: string;
   full_name: string;
   email: string | null;
+  phone_number: string | null;
   role: string;
   created_at: string;
 }
@@ -43,7 +44,9 @@ const Students: React.FC = () => {
 
       const { data, error } = await supabase
         .from('profiles')
-        .select('id, full_name, email, role, created_at')
+        .select(
+          'id, full_name, email, phone_number, role, created_at'
+        )
         .eq('role', 'student')
         .order('created_at', { ascending: false });
 
@@ -60,13 +63,14 @@ const Students: React.FC = () => {
     void fetchStudents();
   }, []);
 
-  // Filter students by name or email
+  // Filter students by name, email or phone number
   const filteredStudents = students.filter((student) => {
     const search = searchTerm.trim().toLowerCase();
 
     return (
       student.full_name.toLowerCase().includes(search) ||
-      (student.email ?? '').toLowerCase().includes(search)
+      (student.email ?? '').toLowerCase().includes(search) ||
+      (student.phone_number ?? '').toLowerCase().includes(search)
     );
   });
 
@@ -79,7 +83,7 @@ const Students: React.FC = () => {
           <div>
             <h1>Manage Students</h1>
             <p>
-              View and monitor LearnSpace student accounts.
+              View and monitor registered student accounts.
             </p>
           </div>
         </div>
@@ -92,7 +96,7 @@ const Students: React.FC = () => {
           <div className="students-search">
             <input
               type="text"
-              placeholder="Search by student name or email..."
+              placeholder="Search by name, email or phone number..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -127,6 +131,7 @@ const Students: React.FC = () => {
                   <tr>
                     <th>Full Name</th>
                     <th>Email Address</th>
+                    <th>Phone Number</th>
                     <th>Registration Date</th>
                     <th>Actions</th>
                   </tr>
@@ -141,6 +146,10 @@ const Students: React.FC = () => {
 
                       <td>
                         {student.email || 'Email unavailable'}
+                      </td>
+
+                      <td>
+                        {student.phone_number || 'Not provided'}
                       </td>
 
                       <td>
@@ -207,6 +216,13 @@ const Students: React.FC = () => {
                   <span>Email Address</span>
                   <strong>
                     {selectedStudent.email || 'Not available'}
+                  </strong>
+                </div>
+
+                <div className="student-detail-item">
+                  <span>Phone Number</span>
+                  <strong>
+                    {selectedStudent.phone_number || 'Not provided'}
                   </strong>
                 </div>
 

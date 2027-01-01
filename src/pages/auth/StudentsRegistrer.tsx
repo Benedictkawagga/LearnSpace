@@ -21,6 +21,7 @@ import './StudentsRegistrer.css';
 const StudentsRegistrer: React.FC = () => {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
 
@@ -37,8 +38,22 @@ const StudentsRegistrer: React.FC = () => {
     setErrorMessage('');
     setSuccessMessage('');
 
-    if (!fullName.trim() || !email.trim() || !password || !confirmPassword) {
+    if (
+      !fullName.trim() ||
+      !email.trim() ||
+      !phoneNumber.trim() ||
+      !password ||
+      !confirmPassword
+    ) {
       setErrorMessage('Please complete all required fields.');
+      return;
+    }
+
+    // Allow international phone numbers with 7–15 digits.
+    const cleanedPhone = phoneNumber.replace(/[\s()-]/g, '');
+
+    if (!/^\+?\d{7,15}$/.test(cleanedPhone)) {
+      setErrorMessage('Please enter a valid phone number.');
       return;
     }
 
@@ -58,6 +73,7 @@ const StudentsRegistrer: React.FC = () => {
       const data = await registerStudent({
         fullName: fullName.trim(),
         email: email.trim(),
+        phoneNumber: cleanedPhone,
         password,
       });
 
@@ -71,6 +87,7 @@ const StudentsRegistrer: React.FC = () => {
 
       setFullName('');
       setEmail('');
+      setPhoneNumber('');
       setPassword('');
       setConfirmPassword('');
     } catch (error) {
@@ -178,6 +195,21 @@ const StudentsRegistrer: React.FC = () => {
                     value={email}
                     onIonInput={(event) =>
                       setEmail(event.detail.value ?? '')
+                    }
+                    required
+                  />
+                </IonItem>
+
+                {/* PHONE NUMBER FIELD */}
+                <IonItem className="auth-input" lines="none">
+                  <IonLabel position="stacked">Phone Number</IonLabel>
+                  <IonInput
+                    type="tel"
+                    inputMode="tel"
+                    placeholder="e.g. +256 7XX XXX XXX"
+                    value={phoneNumber}
+                    onIonInput={(event) =>
+                      setPhoneNumber(event.detail.value ?? '')
                     }
                     required
                   />
